@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  time.timeZone = "Asia/Shanghai";
+  time.timeZone = "Asia/Singapore";
 
   networking.networkmanager.enable = true;
 
