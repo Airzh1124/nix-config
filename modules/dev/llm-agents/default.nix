@@ -52,6 +52,9 @@ in
       home.file.".pi/agent/AGENTS.md".source = commonPrompt;
       home.file.".pi/agent/APPEND_SYSTEM.md".source = ./prompts/pi-append.md;
 
+      # agy reads global rules from its config dir; ~/.gemini/GEMINI.md is shared with Gemini CLI.
+      home.file.".gemini/config/AGENTS.md".source = commonPrompt;
+
       home.packages = [
         llmAgents.pi
         # Google Antigravity CLI; the binary is `agy`.
