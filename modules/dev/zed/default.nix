@@ -124,8 +124,10 @@ in
       };
 
       # Match the VS Code setup: basedpyright for types, Ruff for lint and
-      # formatting. Format through the Nix-provided ruff binary and apply its
-      # import sorting and fixes on save.
+      # formatting. Format through the Nix-provided ruff binary and sort imports
+      # on save. Keep fixAll explicitly false (rather than omitting it) so Home
+      # Manager's mutable merge overrides any existing true in settings.json and
+      # does not silently strip unused imports on save.
       languages.Python = {
         language_servers = [
           "basedpyright"
@@ -140,7 +142,7 @@ in
         };
         code_actions_on_format = {
           "source.organizeImports.ruff" = true;
-          "source.fixAll.ruff" = true;
+          "source.fixAll.ruff" = false;
         };
         format_on_save = "on";
       };
