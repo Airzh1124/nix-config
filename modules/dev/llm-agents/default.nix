@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   paths,
   pkgs,
@@ -20,6 +21,11 @@ in
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
+
+  # Orca's direct mobile pairing listens on 6768; reachable only over Tailscale.
+  networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [
+    6768
+  ];
 
   hm =
     { config, ... }:
@@ -59,6 +65,8 @@ in
         llmAgents.pi
         # Google Antigravity CLI; the binary is `agy`.
         llmAgents.antigravity-cli
+        # Agent IDE with a mobile companion; `orca-ide` is the app, `orca` the CLI.
+        llmAgents.orca
         # Used by the Claude Code status line script.
         pkgs.jq
       ];
